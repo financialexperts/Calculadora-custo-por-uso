@@ -1,0 +1,250 @@
+/* ---------- Calculadora custo por uso ---------- */
+/* A página da calculadora: os 2 produtos e a comparação. Vem depois do
+   styles.css e usa as mesmas peças (cartões, quadrinhos, botões, o login);
+   aqui só fica o que é desta página. Os campos são os do Milionário em 3
+   passos (.ffield, .fbox, a marca de preenchido). */
+
+/* O tom de cada produto: --c (o texto), --cs (o fundo) e --cb (o desenho,
+   as faixas e as barras). O 1 é azul e o 2 é âmbar: o par passa no teste
+   de daltonismo (azul × violeta não passava) e as barras dos dois têm
+   contraste de pelo menos 3:1 com o cartão, nos dois temas. O verde fica
+   com o que a calculadora calcula (o custo por hora). */
+:root{--p1:#2A6FD6;--p2:#C2850E}
+[data-theme="dark"]{--p1:#3A7FE4;--p2:#C08A1E}
+
+/* Contraste (WCAG AA). O verde do que é calculado, nas letras pequenas
+   sobre o fundo verde claro: o --accent-ink dá 4:1 ali, este passa de
+   5,5:1 (no escuro, o --accent-ink já passa). A borda dos campos passa de
+   3:1 com o cartão (a --line-strong dá 1,9:1). */
+:root{--calc-ink:#1B6F65;--field-line:color-mix(in srgb,var(--muted) 85%,var(--line-strong))}
+[data-theme="dark"]{--calc-ink:var(--accent-ink);--field-line:var(--muted)}
+/* Os textos pequenos que dizem alguma coisa ("R$", "horas", "(opcional)",
+   a nota da conta, o contador) ficam no --ink-soft, e não no --muted: ele
+   dá 3,8:1 no branco. */
+.prod--1,.cbar--1,.clegend__item--1,.cstatus__item--1{--c:var(--curto);--cs:var(--curto-soft);--cb:var(--p1)}
+.prod--2,.cbar--2,.clegend__item--2,.cstatus__item--2{--c:var(--medio);--cs:var(--medio-soft);--cb:var(--p2)}
+
+/* o I, o II e o III do protótipo: um selo pequeno, na cor do produto
+   (fora dos cartões, na cor do texto) */
+.roman{--rc:var(--c,var(--ink-soft));flex:none;display:inline-grid;place-items:center;min-width:24px;height:22px;padding:0 5px;border-radius:7px;background:color-mix(in srgb,var(--rc) 12%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rc) 32%,transparent);font-family:var(--ff-mono);font-size:11px;font-weight:600;font-style:normal;line-height:1;letter-spacing:.02em;color:var(--rc)}
+
+/* ---------- A abertura ---------- */
+.cintro{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:22px 30px;align-items:center;margin-top:40px;padding:30px}
+.cintro__text{min-width:0}
+.cintro h1{margin-top:14px;font-size:clamp(26px,4.2vw,40px);line-height:1.08;max-width:15ch}
+
+/* o que fazer, em 3 linhas */
+.csteps{display:grid;gap:6px;margin:18px 0 0;padding:0;list-style:none;counter-reset:passo}
+.csteps li{position:relative;padding-left:30px;font-size:14.5px;line-height:1.5;color:var(--ink-soft);counter-increment:passo}
+.csteps li::before{content:counter(passo);position:absolute;left:0;top:1px;display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:var(--accent-soft);font-family:var(--ff-mono);font-size:11px;font-weight:600;color:var(--accent-ink)}
+.csteps strong{font-weight:600;color:var(--ink)}
+.csteps .roman{--rc:var(--ink-soft);height:20px;min-width:22px;margin:0 1px;vertical-align:1px}
+
+/* a conta, como fração: I ÷ (II × 365 × III) */
+.formula{margin:0;padding:18px 20px 20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface-2)}
+.formula__cap{display:flex;align-items:center;gap:7px;font-family:var(--ff-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.formula__cap .ico{width:15px;height:15px;color:var(--accent-ink)}
+.formula__eq{display:grid;gap:10px;margin-top:12px}
+.formula__lhs{font-family:var(--ff-display);font-weight:700;font-size:17px;line-height:1.2;letter-spacing:-.01em;text-align:center}
+.formula__frac{min-width:0;display:grid;justify-items:center;text-align:center}
+.formula__num,.formula__den{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px;font-size:13.5px;font-weight:600;line-height:1.35}
+.formula__num{width:100%;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.formula__den{padding-top:8px}
+.formula__op{font-weight:400;color:var(--muted)}
+.formula__note{margin-top:12px;font-size:12.5px;line-height:1.5;color:var(--ink-soft)}
+
+/* ---------- Os seus dois produtos ---------- */
+.calc__head{flex-wrap:wrap;margin-top:44px}
+.calc__head > div{flex:1 1 280px}
+
+/* onde está guardado: na conta (verde), salvando, ou só neste navegador
+   (laranja, com o motivo no title) */
+.savestate{display:inline-flex;align-items:center;gap:7px;align-self:center;margin-left:auto;padding:6px 12px 6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);box-shadow:var(--shadow-sm);font-size:13px;font-weight:500;line-height:1.3;color:var(--muted);white-space:nowrap}
+.savestate:empty{display:none}
+.savestate .ico{flex:none;width:15px;height:15px}
+.savestate[data-state="cloud"]{border-color:color-mix(in srgb,var(--accent-ink) 35%,var(--line));color:var(--accent-ink)}
+.savestate[data-state="local"]{border-color:color-mix(in srgb,var(--warm) 45%,var(--line));color:color-mix(in srgb,var(--warm) 62%,var(--ink));cursor:help}
+.savestate:is([data-state="saving"],[data-state="loading"]) .ico-hands{animation:ico-spin 1.2s linear infinite}
+
+/* os 2 cartões lado a lado, com o "×" do slide entre eles */
+.prods{display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr);align-items:stretch;margin-top:20px}
+.prods__vs{display:grid;place-items:center}
+.prods__vs span{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--accent);box-shadow:var(--shadow);font-family:var(--ff-display);font-weight:700;font-size:24px;line-height:1;color:var(--accent-contrast)}
+
+/* ---------- Um produto ---------- */
+.prod{display:flex;flex-direction:column;min-width:0;padding:20px 22px 22px;border-top:4px solid var(--cb);scroll-margin-top:calc(var(--header-h) + 16px)}
+.prod__head{display:flex;align-items:center;gap:12px}
+.prod__art{position:relative;flex:none;display:grid;place-items:center;width:50px;height:50px;border-radius:15px;background:var(--cs);color:var(--c);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--cb) 30%,transparent)}
+.prod__art .ico{width:28px;height:28px}
+/* calculado: o selo verde no desenho */
+.prod.is-done .prod__art::after{content:"";position:absolute;right:-6px;bottom:-6px;width:20px;height:20px;border-radius:50%;border:2px solid var(--surface);background:var(--accent) var(--badge-check) center/11px no-repeat;animation:badge-pop .45s var(--spring)}
+.prod__titles{min-width:0}
+.prod__kicker{font-family:var(--ff-mono);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.prod__title{margin-top:2px;font-size:clamp(19px,2.2vw,22px);line-height:1.2}
+/* quantos dos 3 já foram preenchidos, ou "Calculado" */
+.prod__count{flex:none;display:inline-flex;align-items:center;gap:5px;margin-left:auto;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface-2);font-family:var(--ff-mono);font-size:11.5px;color:var(--ink-soft);white-space:nowrap}
+.prod__count .ico{width:14px;height:14px}
+.prod.is-done .prod__count{border-color:color-mix(in srgb,var(--accent-ink) 40%,transparent);background:var(--accent-soft);font-weight:600;color:var(--calc-ink)}
+.prod__lead{margin-top:12px;font-size:14.5px;line-height:1.55;color:var(--ink-soft)}
+.prod__fields{flex:1;display:grid;align-content:start;gap:16px;margin-top:18px}
+
+/* ---------- Os campos ---------- */
+.ffield{min-width:0}
+.ffield__label{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:14px;font-weight:600;line-height:1.3;color:var(--ink)}
+.ffield__hint{font-weight:400;color:var(--ink-soft)}
+/* a caixa e, nas horas, o "por dia / por semana / por mês" do lado */
+.ffield__row{display:flex;flex-wrap:wrap;gap:8px}
+.ffield__row > .fbox{flex:1 1 150px;min-width:0}
+
+/* a caixa do campo: o "R$" antes, a unidade depois e a marca no fim */
+.fbox{display:flex;align-items:center;height:46px;border:1.5px solid var(--field-line);border-radius:11px;background:var(--surface);transition:border-color .15s,box-shadow .15s}
+.fbox:focus-within{border-color:var(--focus);box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 22%,transparent)}
+.fbox__pre,.fbox__suf{flex:none;font-family:var(--ff-mono);font-size:12.5px;color:var(--ink-soft)}
+.fbox__pre{padding-left:12px}
+/* 16px: menos que isso, o iPhone dá zoom na tela ao tocar no campo */
+.fbox__input{flex:1;min-width:0;width:100%;height:100%;padding:0 10px;border:0;border-radius:inherit;background:transparent;font-family:var(--ff-body);font-size:16px;color:var(--ink);outline:none}
+.fbox__input::placeholder{font-size:14px;color:color-mix(in srgb,var(--ink-soft) 85%,var(--surface));opacity:1}
+.ffield:is(.ffield--money,.ffield--decimal) .fbox__input{font-family:var(--ff-mono);font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.ffield:is(.ffield--money,.ffield--decimal) .fbox__input::placeholder{font-family:var(--ff-body);font-weight:400}
+.ffield--decimal .fbox__input{padding-right:6px}
+
+/* a marca de preenchido: cinza com o campo vazio e verde quando o aluno
+   escreve (a mesma do Milionário em 3 passos) */
+@keyframes mark-pop{from{transform:scale(0)}60%{transform:scale(1.2)}to{transform:none}}
+.fbox__mark{position:relative;flex:none;width:18px;height:18px;margin:0 12px 0 8px;border:1.5px solid var(--line-strong);border-radius:50%;transition:background .2s,border-color .2s}
+.fbox__mark::before{content:"";position:absolute;inset:3px;background-color:var(--line-strong);-webkit-mask:var(--icon-check) center/contain no-repeat;mask:var(--icon-check) center/contain no-repeat}
+.ffield.is-filled .fbox__mark{border-color:var(--accent-ink);background:var(--accent-ink);animation:mark-pop .4s var(--spring)}
+.ffield.is-filled .fbox__mark::before{background-color:var(--surface)}
+
+/* campo com erro: a borda e a mensagem em vermelho, e a marca vira o "!" */
+.ffield.is-error .fbox{border-color:var(--danger)}
+.ffield.is-error .fbox:focus-within{box-shadow:0 0 0 3px color-mix(in srgb,var(--danger) 20%,transparent)}
+.ffield.is-error .fbox__mark{border-color:var(--danger);background:var(--danger)}
+.ffield.is-error .fbox__mark::before{background-color:var(--surface);-webkit-mask-image:var(--icon-x);mask-image:var(--icon-x)}
+
+/* embaixo do campo: a ajuda ("= 30 min por dia") ou o erro */
+.ffield__msg{display:flex;align-items:flex-start;gap:6px;margin-top:6px;font-size:13px;line-height:1.45;color:var(--ink-soft)}
+.ffield__msg.is-error{color:var(--danger)}
+.ffield__msg.is-error::before{content:"";flex:none;width:13px;height:13px;margin-top:2px;background-color:currentColor;-webkit-mask:var(--icon-warning) center/contain no-repeat;mask:var(--icon-warning) center/contain no-repeat}
+
+/* por dia / por semana / por mês: os três botões juntos, o escolhido na cor
+   do produto. O rádio fica por cima de cada botão (invisível): o toque, o
+   teclado (setas) e o leitor de tela são os do próprio navegador. */
+.seg{flex:1 1 236px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;min-width:0;margin:0;padding:3px;border:1px solid var(--field-line);border-radius:11px;background:var(--surface-2)}
+.seg__opt{position:relative;display:flex;min-width:0}
+.seg__opt input{position:absolute;top:-3px;right:-1.5px;bottom:-3px;left:-1.5px;width:auto;height:auto;margin:0;opacity:0;cursor:pointer}
+.seg__opt span{flex:1;display:grid;place-items:center;min-height:38px;padding:0 4px;border-radius:8px;font-size:13px;font-weight:600;line-height:1.15;text-align:center;color:var(--ink-soft);transition:background .15s,color .15s,box-shadow .15s}
+@media (hover:hover){.seg__opt input:not(:checked):hover + span{background:color-mix(in srgb,var(--ink) 5%,transparent);color:var(--ink)}}
+.seg__opt input:checked + span{background:var(--surface);color:var(--c);box-shadow:inset 0 0 0 1.5px var(--cb),var(--shadow-sm)}
+.seg__opt input:focus-visible + span{outline:2px solid var(--focus);outline-offset:1px}
+
+/* ---------- O custo por hora (calculado) ---------- */
+/* verde, como o que a folha calcula nos outros sistemas; fica no pé do
+   cartão, pra os dois resultados ficarem na mesma altura */
+.presult{margin-top:20px;padding:14px 16px 15px;border:1px solid color-mix(in srgb,var(--accent-ink) 30%,var(--line));border-radius:14px;background:color-mix(in srgb,var(--accent-ink) 7%,var(--surface))}
+.presult__label{display:flex;align-items:center;gap:7px;font-family:var(--ff-mono);font-size:11px;font-weight:600;letter-spacing:.08em;line-height:1.4;text-transform:uppercase;color:var(--calc-ink)}
+.presult__label .ico{flex:none;width:15px;height:15px}
+.presult__value{margin-top:4px;font-family:var(--ff-mono);font-size:clamp(26px,4vw,32px);font-weight:600;line-height:1.2;color:var(--calc-ink);overflow-wrap:anywhere}
+.presult.is-empty .presult__value{font-family:var(--ff-body);font-size:14.5px;font-weight:500;line-height:1.45;color:var(--ink-soft)}
+/* a conta por extenso: de onde o número saiu */
+.presult__conta{margin-top:6px;font-family:var(--ff-mono);font-size:12.5px;line-height:1.55;font-variant-numeric:tabular-nums;color:var(--ink-soft)}
+.presult__sub{display:block;color:var(--ink-soft)}
+
+/* ---------- A comparação ---------- */
+.compare{margin-top:20px;padding:22px;border-top:4px solid var(--accent);scroll-margin-top:calc(var(--header-h) + 16px)}
+
+/* enquanto falta alguma coisa */
+.cempty{margin-top:18px;padding:18px;border:1.5px dashed var(--line-strong);border-radius:14px;background:var(--surface-2)}
+.cempty__title{font-family:var(--ff-display);font-weight:700;font-size:16.5px;letter-spacing:-.01em;line-height:1.3}
+.cempty__text{margin-top:3px;max-width:60ch;font-size:14px;line-height:1.5;color:var(--ink-soft)}
+.cstatus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.cstatus__item{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.cstatus__dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--cb)}
+.cstatus__name{font-size:13.5px;font-weight:600}
+.cstatus__text{margin-left:auto;font-size:13px;color:var(--ink-soft)}
+.cstatus__item.is-done .cstatus__text{font-weight:600;color:var(--calc-ink)}
+
+/* o veredito: a faixa escura, como o pé da folha do Milionário em 3 passos */
+.verdict{margin-top:18px;padding:18px 20px;border-radius:16px;background:linear-gradient(100deg,#272259,#3A338A);color:#fff}
+[data-theme="dark"] .verdict{background:linear-gradient(100deg,var(--line),var(--line-strong))}
+.verdict__title{font-family:var(--ff-display);font-weight:700;font-size:clamp(20px,2.8vw,26px);letter-spacing:-.02em;line-height:1.15;text-wrap:balance}
+.verdict__text{margin-top:6px;max-width:70ch;font-size:15px;line-height:1.55;color:rgba(255,255,255,.88)}
+.verdict__text strong{font-weight:700;color:#fff}
+
+/* a legenda: o nome de cada produto, com a cor da barra dele */
+.clegend{display:flex;flex-wrap:wrap;gap:8px 20px;margin:16px 0 0;padding:0;list-style:none}
+.clegend__item{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;min-width:0}
+.clegend__sw{flex:none;width:12px;height:12px;border-radius:3px;background:var(--cb)}
+.clegend__name{font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.clegend__badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px 3px 7px;border-radius:999px;background:var(--accent-soft);font-size:12px;font-weight:600;color:var(--calc-ink)}
+.clegend__badge .ico{width:14px;height:14px}
+
+/* a conta em barras: o preço ÷ as horas de uso = o custo por hora */
+.charts{display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr) 26px minmax(0,1fr);align-items:stretch;margin-top:14px}
+.charts__op{display:grid;place-items:center;font-family:var(--ff-display);font-weight:700;font-size:24px;color:var(--muted)}
+.chart{display:grid;align-content:start;gap:10px;min-width:0;margin:0;padding:14px 14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.chart--result{border-color:color-mix(in srgb,var(--accent-ink) 35%,var(--line));background:color-mix(in srgb,var(--accent-ink) 6%,var(--surface))}
+.chart__title{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-bottom:2px;font-size:13.5px;font-weight:600;line-height:1.3}
+.chart__title > span:last-child{margin-left:3px}
+.chart__title .ico{width:16px;height:16px;color:var(--accent-ink)}
+.chart__x{font-size:12px;color:var(--muted)}
+.chart__title .roman{--rc:var(--ink-soft)}
+/* uma barra: o nome, a barra (fina, saindo da linha da base, com a ponta
+   arredondada) e o valor na ponta */
+.cbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px}
+.cbar__name{font-size:12px;color:var(--ink-soft);white-space:nowrap}
+.cbar__track{display:flex;align-items:center;height:22px;border-left:1px solid var(--line-strong)}
+.cbar__fill{display:block;flex:none;width:0;height:16px;border-radius:0 4px 4px 0;background:var(--cb);transition:width .6s cubic-bezier(.16,1,.3,1)}
+.cbar__val{font-family:var(--ff-mono);font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;color:var(--ink)}
+
+/* a lição */
+.takeaway{display:flex;align-items:flex-start;gap:10px;margin-top:14px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--amber) 30%,var(--line));border-radius:12px;background:var(--amber-soft);font-size:14.5px;line-height:1.5;color:var(--ink)}
+.takeaway .ico{flex:none;width:20px;height:20px;color:var(--amber)}
+
+.calc .actions{margin-top:20px}
+
+/* ---------- Responsive ---------- */
+@media (max-width:980px){
+  /* as barras uma embaixo da outra, com o ÷ e o = entre elas */
+  .charts{grid-template-columns:minmax(0,1fr)}
+  .charts__op{height:28px;font-size:20px}
+}
+@media (max-width:900px){
+  .cintro{grid-template-columns:minmax(0,1fr)}
+  .cintro h1{max-width:none}
+  /* os cartões um embaixo do outro, com o "×" entre eles */
+  .prods{grid-template-columns:minmax(0,1fr)}
+  .prods__vs{position:relative;z-index:1;height:20px}
+  .prods__vs span{width:40px;height:40px;font-size:22px}
+}
+@media (max-width:720px){
+  .cintro{margin-top:20px;padding:20px 16px 18px}
+  .cintro h1{margin-top:12px;font-size:clamp(24px,7vw,30px)}
+  .csteps{margin-top:14px}
+  .csteps li{font-size:14px}
+  .formula{padding:14px 14px 16px}
+  .calc__head{margin-top:32px}
+  .savestate{margin-left:0}
+  .prod{padding:16px 14px 18px}
+  .prod__lead{margin-top:10px;font-size:14px}
+  .presult{padding:12px 14px 13px}
+  .compare{padding:18px 14px}
+  .cempty{padding:14px}
+  .cstatus{grid-template-columns:minmax(0,1fr)}
+  .verdict{padding:16px}
+  .verdict__text{font-size:14.5px}
+}
+@media (max-width:560px){
+  /* o título ao lado do quadrinho, e o aviso de onde está guardado
+     embaixo dele */
+  .calc__head > div{flex-basis:calc(100% - 60px)}
+  .savestate{margin-left:54px}
+  .prod__art{width:44px;height:44px;border-radius:13px}
+  .prod__art .ico{width:25px;height:25px}
+  .fbox__pre{padding-left:10px}
+  .fbox__mark{margin:0 10px 0 6px}
+}
+@media (max-width:380px){
+  .seg__opt span{font-size:12px}
+  .prod__count{padding:3px 9px}
+}
