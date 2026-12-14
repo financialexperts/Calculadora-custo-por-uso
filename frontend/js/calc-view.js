@@ -47,13 +47,20 @@
   // "anos") e a marca de preenchido no fim. Embaixo, a mensagem do campo:
   // a ajuda ("= 30 min por dia") ou o erro. extra vai do lado da caixa (o
   // "por dia / por semana / por mês" das horas).
+  //
+  // O nome do produto é um textarea: no celular, um nome comprido ("Tênis
+  // de corrida com amortecimento") não cabe numa linha, e ele cresce pra
+  // baixo em vez de esconder o começo (crescer()). Os números são uma linha
+  // só.
   function fieldHTML(f, extra, last) {
     var id = "f-" + f.id;
     var numero = f.type !== "text";
-    var input = '<input class="fbox__input" id="' + id + '" data-f="' + f.id + '" type="text" maxlength="' + f.max + '" ' +
+    var common = 'class="fbox__input" id="' + id + '" data-f="' + f.id + '" maxlength="' + f.max + '" ' +
       'autocomplete="off" enterkeyhint="' + (last ? "done" : "next") + '" aria-describedby="m-' + f.id + '" ' +
-      (numero ? 'inputmode="decimal" autocorrect="off" spellcheck="false" ' : "") +
-      'placeholder="' + esc(f.placeholder || (f.type === "money" ? "0,00" : "0")) + '" value="' + esc(Sheet.get(f.id)) + '">';
+      'placeholder="' + esc(f.placeholder || (f.type === "money" ? "0,00" : "0")) + '" ';
+    var input = numero
+      ? "<input " + common + 'type="text" inputmode="decimal" autocorrect="off" spellcheck="false" value="' + esc(Sheet.get(f.id)) + '">'
+      : "<textarea " + common + 'rows="1">' + esc(Sheet.get(f.id)) + "</textarea>";
     return '<div class="ffield ffield--' + f.type + '" data-field="' + f.id + '">' +
       // o I, o II e o III também vão no nome do campo pra quem usa leitor
       // de tela: as mensagens dizem "Falta preencher II"
@@ -168,8 +175,9 @@
         '<ul class="clegend" aria-label="Os produtos">' +
           Produtos.list.map(function (p) {
             return '<li class="clegend__item clegend__item--' + p.num + '" data-legend="' + p.key + '">' +
-              '<span class="clegend__sw" aria-hidden="true"></span>' +
-              '<span class="clegend__name" data-legend-name></span>' +
+              // o quadradinho de cor vai dentro do nome, pra ficar junto do
+              // começo dele quando o nome quebra a linha
+              '<span class="clegend__name"><span class="clegend__sw" aria-hidden="true"></span><span data-legend-name></span></span>' +
               '<span class="clegend__badge" data-badge hidden>' + Icons.svg("conferir") + "Mais barato por hora</span>" +
               "</li>";
           }).join("") +
@@ -301,7 +309,7 @@
     return c;
   }
 
-  // "o Produto 1 (notebook)", com o nome que o aluno escreveu (o artigo é
+  // "o Produto 1 (fone de ouvido)", com o nome que o aluno escreveu (o artigo é
   // o do "Produto": o nome do produto pode ser de qualquer gênero)
   function nomeDe(p) { return Sheet.get(p.campos.nome.id).trim(); }
   function rotulo(p, cap) {
@@ -473,8 +481,24 @@
     if (!f) return;
     if (f.type === "money" && !e.isComposing) mascarar(t, e.inputType || "");
     if (f.type === "decimal") soDecimal(t);
+    if (f.type === "text") {
+      // o nome é uma linha só: uma quebra colada vira espaço
+      if (/[\r\n]/.test(t.value)) t.value = t.value.replace(/\s*[\r\n]+\s*/g, " ");
+      crescer(t);
+    }
     Sheet.set(id, t.value);
     sync();
+  }
+
+  // O campo do nome cresce pra baixo quando o nome não cabe numa linha (no
+  // celular, quase sempre) e volta a uma linha quando cabe.
+  function crescer(t) {
+    t.style.height = "auto";
+    t.style.height = t.scrollHeight + "px";
+  }
+
+  function crescerTodos() {
+    Array.prototype.forEach.call(root.querySelectorAll("textarea[data-f]"), crescer);
   }
 
   // o por dia / por semana / por mês
@@ -525,6 +549,7 @@
     compareBox.innerHTML = compareHTML();
     Icons.mount(root);
     Icons.mount(compareBox);
+    crescerTodos();
     sync();
   }
 
@@ -537,6 +562,15 @@
     root.addEventListener("focusin", handleFocus);
     root.addEventListener("focusout", handleBlur);
     root.addEventListener("keydown", handleKey);
+    // a largura do campo do nome muda ao virar o celular, mudar o tamanho da
+    // janela ou quando a fonte termina de carregar: a altura acompanha
+    var quadroPedido = false;
+    global.addEventListener("resize", function () {
+      if (quadroPedido) return;
+      quadroPedido = true;
+      requestAnimationFrame(function () { quadroPedido = false; crescerTodos(); });
+    });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(crescerTodos);
   }
 
   global.CalcView = {

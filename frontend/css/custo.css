@@ -60,16 +60,18 @@
 
 /* ---------- Um produto ---------- */
 .prod{display:flex;flex-direction:column;min-width:0;padding:20px 22px 22px;border-top:4px solid var(--cb);scroll-margin-top:calc(var(--header-h) + 16px)}
-.prod__head{display:flex;align-items:center;gap:12px}
-.prod__art{position:relative;flex:none;display:grid;place-items:center;width:50px;height:50px;border-radius:15px;background:var(--cs);color:var(--c);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--cb) 30%,transparent)}
+/* o desenho à esquerda; à direita, o "PRODUTO 1" com o selo do lado e,
+   embaixo, o título com a largura toda (o selo não espreme o título) */
+.prod__head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"art kicker count" "art title title";align-items:center;column-gap:12px;row-gap:3px}
+.prod__art{grid-area:art;position:relative;flex:none;display:grid;place-items:center;width:50px;height:50px;border-radius:15px;background:var(--cs);color:var(--c);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--cb) 30%,transparent)}
 .prod__art .ico{width:28px;height:28px}
 /* calculado: o selo verde no desenho */
 .prod.is-done .prod__art::after{content:"";position:absolute;right:-6px;bottom:-6px;width:20px;height:20px;border-radius:50%;border:2px solid var(--surface);background:var(--accent) var(--badge-check) center/11px no-repeat;animation:badge-pop .45s var(--spring)}
-.prod__titles{min-width:0}
-.prod__kicker{font-family:var(--ff-mono);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
-.prod__title{margin-top:2px;font-size:clamp(19px,2.2vw,22px);line-height:1.2}
+.prod__titles{display:contents}
+.prod__kicker{grid-area:kicker;align-self:end;font-family:var(--ff-mono);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.prod__title{grid-area:title;align-self:start;font-size:clamp(19px,2.2vw,22px);line-height:1.2}
 /* quantos dos 3 já foram preenchidos, ou "Calculado" */
-.prod__count{flex:none;display:inline-flex;align-items:center;gap:5px;margin-left:auto;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface-2);font-family:var(--ff-mono);font-size:11.5px;color:var(--ink-soft);white-space:nowrap}
+.prod__count{grid-area:count;justify-self:end;display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface-2);font-family:var(--ff-mono);font-size:11.5px;color:var(--ink-soft);white-space:nowrap}
 .prod__count .ico{width:14px;height:14px}
 .prod.is-done .prod__count{border-color:color-mix(in srgb,var(--accent-ink) 40%,transparent);background:var(--accent-soft);font-weight:600;color:var(--calc-ink)}
 .prod__lead{margin-top:12px;font-size:14.5px;line-height:1.55;color:var(--ink-soft)}
@@ -94,6 +96,10 @@
 .ffield:is(.ffield--money,.ffield--decimal) .fbox__input{font-family:var(--ff-mono);font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
 .ffield:is(.ffield--money,.ffield--decimal) .fbox__input::placeholder{font-family:var(--ff-body);font-weight:400}
 .ffield--decimal .fbox__input{padding-right:6px}
+/* o nome do produto cresce pra baixo quando não cabe numa linha (o
+   calc-view.js acerta a altura); com uma linha, fica da altura dos outros */
+.ffield--text .fbox{height:auto;min-height:46px}
+textarea.fbox__input{display:block;height:auto;padding:11px 10px;line-height:1.3;resize:none;overflow:hidden}
 
 /* a marca de preenchido: cinza com o campo vazio e verde quando o aluno
    escreve (a mesma do Milionário em 3 passos) */
@@ -117,10 +123,10 @@
 /* por dia / por semana / por mês: os três botões juntos, o escolhido na cor
    do produto. O rádio fica por cima de cada botão (invisível): o toque, o
    teclado (setas) e o leitor de tela são os do próprio navegador. */
-.seg{flex:1 1 236px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;min-width:0;margin:0;padding:3px;border:1px solid var(--field-line);border-radius:11px;background:var(--surface-2)}
+.seg{flex:1 1 270px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;min-width:min(100%,270px);margin:0;padding:3px;border:1px solid var(--field-line);border-radius:11px;background:var(--surface-2)}
 .seg__opt{position:relative;display:flex;min-width:0}
 .seg__opt input{position:absolute;top:-3px;right:-1.5px;bottom:-3px;left:-1.5px;width:auto;height:auto;margin:0;opacity:0;cursor:pointer}
-.seg__opt span{flex:1;display:grid;place-items:center;min-height:38px;padding:0 4px;border-radius:8px;font-size:13px;font-weight:600;line-height:1.15;text-align:center;color:var(--ink-soft);transition:background .15s,color .15s,box-shadow .15s}
+.seg__opt span{flex:1;display:grid;place-items:center;min-height:38px;padding:0 4px;border-radius:8px;font-size:13px;font-weight:600;line-height:1.15;text-align:center;white-space:nowrap;color:var(--ink-soft);transition:background .15s,color .15s,box-shadow .15s}
 @media (hover:hover){.seg__opt input:not(:checked):hover + span{background:color-mix(in srgb,var(--ink) 5%,transparent);color:var(--ink)}}
 .seg__opt input:checked + span{background:var(--surface);color:var(--c);box-shadow:inset 0 0 0 1.5px var(--cb),var(--shadow-sm)}
 .seg__opt input:focus-visible + span{outline:2px solid var(--focus);outline-offset:1px}
@@ -160,8 +166,8 @@
 
 /* a legenda: o nome de cada produto, com a cor da barra dele */
 .clegend{display:flex;flex-wrap:wrap;gap:8px 20px;margin:16px 0 0;padding:0;list-style:none}
-.clegend__item{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;min-width:0}
-.clegend__sw{flex:none;width:12px;height:12px;border-radius:3px;background:var(--cb)}
+.clegend__item{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;min-width:0}
+.clegend__sw{display:inline-block;width:12px;height:12px;margin-right:8px;border-radius:3px;background:var(--cb);vertical-align:-1px}
 .clegend__name{font-size:14px;font-weight:600;overflow-wrap:anywhere}
 .clegend__badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px 3px 7px;border-radius:999px;background:var(--accent-soft);font-size:12px;font-weight:600;color:var(--calc-ink)}
 .clegend__badge .ico{width:14px;height:14px}
