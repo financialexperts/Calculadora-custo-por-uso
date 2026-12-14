@@ -2,7 +2,7 @@
 
 A calculadora da aula **"Custo por uso"**: o aluno escolhe dois produtos que já comprou, **um caro que ele usa muito** e **um barato que ele quase não usa** (os dois do slide da aula), e descobre quanto custa cada **hora de uso** de cada um. A conta é feita sozinha, enquanto o aluno digita, e no fim a calculadora compara os dois: quase sempre, **o mais caro sai mais barato por hora**.
 
-- **A calculadora** (`index.html`): a abertura com a conta, os 2 produtos (cada um com o **I**, o **II** e o **III** do protótipo e o custo por hora embaixo) e a comparação. Veja [A calculadora](#a-calculadora).
+- **A calculadora** (`index.html`): a abertura, os 2 produtos (cada um com o **I**, o **II** e o **III** do protótipo e o custo por hora embaixo) e a comparação. Veja [A calculadora](#a-calculadora).
 - **O login** é o mesmo do Milionário em 3 passos, da Teoria das caixas, do Fluxo de Caixa e das Escolhas da Vanessa e da Karine, com o mesmo banco (Supabase): quem já tem conta lá entra aqui com o mesmo e-mail e a mesma senha (ou com o Google). O que o aluno escreve fica guardado na conta dele. Veja [O login e o banco](#o-login-e-o-banco).
 
 Não tem build nem instalação: é uma página `.html` + alguns arquivos `.js` e `.css` estáticos, na identidade visual da Financial Experts (a mesma do Milionário em 3 passos). Para rodar, basta publicar a pasta no GitHub Pages (ou abrir o `index.html` no navegador, com internet, por causa do login). Ela foi feita primeiro para o celular: os alunos entram pelo QR code do slide.
@@ -11,25 +11,23 @@ Não tem build nem instalação: é uma página `.html` + alguns arquivos `.js` 
 
 ## A calculadora
 
-1. **A abertura.** O título ("Quanto custa cada hora de uso?"), o que fazer em 3 linhas (Produto 1: caro e muito usado; Produto 2: barato e quase não usado; preencher o I, o II e o III) e, do lado, **a conta**, como fração:
-
-   > Custo por hora de uso = **I** Preço ÷ (**II** Horas por dia × 365 × **III** Anos)
+1. **A abertura.** O título ("Quanto custa cada hora de uso?"), o que fazer em 3 linhas (Produto 1: caro e muito usado; Produto 2: barato e quase não usado; preencher o I, o II e o III).
 
 2. **Os 2 produtos.** Um cartão por produto, lado a lado no computador (com o **×** do slide entre eles) e um embaixo do outro no celular. O Produto 1 é azul; o Produto 2, âmbar. Cada cartão tem:
 
    | Campo | O que o aluno escreve |
    | --- | --- |
-   | Que produto é esse? *(opcional)* | o nome ("Notebook"), que aparece na comparação |
+   | Que produto é esse? *(opcional)* | o nome ("Fone de ouvido"), que aparece na comparação |
    | **I** Quanto você pagou | o preço, em reais |
    | **II** Quanto tempo você usa | as horas, **por dia** (o padrão, como no protótipo), **por semana** ou **por mês** |
    | **III** Por quantos anos vai usar | os anos (aceita vírgula: meio ano é 0,5) |
 
-   Embaixo, em verde (o que a calculadora calcula), o **custo por hora de uso** e a conta por extenso, pra o aluno ver de onde o número saiu: "R$ 4.000,00 ÷ 10.950 horas de uso · 6 horas por dia × 365 dias × 5 anos". Enquanto falta alguma coisa, a caixa diz o quê ("Falta preencher II e III"). O cartão mostra quantos dos 3 campos já foram preenchidos e, com a conta feita, "Calculado".
+   Embaixo, em verde (o que a calculadora calcula), o **custo por hora de uso** e a conta por extenso, pra o aluno ver de onde o número saiu: "R$ 150,00 ÷ 2.190 horas de uso · 3 horas por dia × 365 dias × 2 anos". Enquanto falta alguma coisa, a caixa diz o quê ("Falta preencher II e III"). O cartão mostra quantos dos 3 campos já foram preenchidos e, com a conta feita, "Calculado".
 
    - **Por dia, por semana ou por mês.** Pra o produto quase sem uso, "1 hora por semana" é mais fácil de pensar que "0,14 hora por dia". Na conta, um ano tem 365 dias, 52 semanas ou 12 meses.
    - **As ajudas.** Com vírgula, as horas e os anos ganham a tradução embaixo: "0,5" hora vira "= 30 min por dia" e "1,5" ano, "= 1 ano e 6 meses".
    - **Os erros.** Zero (no preço, nas horas ou nos anos) não dá pra dividir: a mensagem aparece quando o aluno sai do campo (enquanto ele escreve "0,5", o "0" ainda não é erro). Também não passam mais de 24 horas por dia, 168 por semana ou 744 por mês, nem mais de 100 anos.
-   - **Os números.** No preço, os pontos de milhar aparecem sozinhos ("4000" vira "4.000") e, ao sair do campo, o número se completa ("4.000,00"). As horas e os anos aceitam só algarismos e uma vírgula. O teclado do celular é o numérico, e o "Próximo" dele leva pro campo seguinte (do I ao III, e do Produto 1 pro Produto 2).
+   - **Os números.** No preço, os pontos de milhar aparecem sozinhos ("1500" vira "1.500") e, ao sair do campo, o número se completa ("1.500,00"). As horas e os anos aceitam só algarismos e uma vírgula. O teclado do celular é o numérico, e o "Próximo" dele leva pro campo seguinte (do I ao III, e do Produto 1 pro Produto 2).
    - Um custo por hora muito pequeno não vira "R$ 0,00": aparecem as casas que precisa ("R$ 0,0037").
 
 3. **A comparação ("Qual sai mais barato?").** Enquanto um dos produtos não tem a conta feita, ela diz o que falta em cada um. Com os dois:
@@ -38,7 +36,7 @@ Não tem build nem instalação: é uma página `.html` + alguns arquivos `.js` 
 
      | Quando | O título |
      | --- | --- |
-     | o produto que custou mais sai mais barato por hora (a lição da aula) | **O mais caro saiu mais barato** — "Por hora de uso, o Produto 2 (Bicicleta) custa 32 vezes mais que o Produto 1 (Notebook), que custou R$ 3.400,00 a mais na compra." |
+     | o produto que custou mais sai mais barato por hora (a lição da aula) | **O mais caro saiu mais barato** — "Por hora de uso, o Produto 2 (Garrafinha) custa 30 vezes mais que o Produto 1 (Fone de ouvido), que custou R$ 125,00 a mais na compra." |
      | o que custou menos também sai mais barato por hora | **O mais barato também saiu mais barato** |
      | os dois custaram o mesmo | **Mesmo preço, uso diferente** |
      | os dois saem pelo mesmo custo por hora | **Empate no custo por hora** |
@@ -91,7 +89,7 @@ Pra os links do e-mail (trocar a senha, confirmar a conta) e o **Continuar com o
 ## Estrutura de arquivos
 
 ```
-index.html                      a calculadora: a abertura com a conta, os 2 produtos e a comparação
+index.html                      a calculadora: a abertura, os 2 produtos e a comparação
 frontend/
   css/styles.css                o visual da Financial Experts (o mesmo do Milionário em 3 passos):
                                 cores, cartões, botões, ícones animados e o login
@@ -132,7 +130,7 @@ Os arquivos em `backend/js/` não tocam no DOM: são os dados e a conta. O `shee
 | A conta do custo por hora e as mensagens de erro | `conta()`, em `backend/js/produtos.js` |
 | O veredito e a lição da comparação | `veredito()`, no `frontend/js/calc-view.js` |
 | As cores dos 2 produtos | `--p1` e `--p2`, no começo do `frontend/css/custo.css` (teste o par pra daltonismo antes de trocar) |
-| A conta da abertura e os textos fixos | o `index.html` |
+| Os textos fixos (o título, o que fazer, o rodapé) | o `index.html` |
 | O aviso de onde está guardado | `STATUS`, no `frontend/js/calc-view.js` |
 | A tabela e o nome da folha no banco | `TABLE` e `SHEET`, no `frontend/js/sync.js` |
 | **Login:** o projeto Supabase | `frontend/js/config.js` |

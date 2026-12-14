@@ -46,10 +46,10 @@
   var LIST = [
     { key: "p1", num: 1, title: "Caro, mas muito usado",
       lead: "Um item que você comprou por um valor alto e usa muito.",
-      icon: "moedas", placeholder: "Ex.: celular, notebook, tênis" },
+      icon: "moedas", placeholder: "Ex.: tênis, fone de ouvido, mochila" },
     { key: "p2", num: 2, title: "Barato, mas quase não usado",
       lead: "Um item que você comprou por um valor baixo e quase não usa.",
-      icon: "moeda", placeholder: "Ex.: roupa de festa, aparelho de cozinha" }
+      icon: "moeda", placeholder: "Ex.: garrafinha, boné, capinha de celular" }
   ];
 
   // quantas letras cabem em cada tipo de campo

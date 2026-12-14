@@ -29,7 +29,7 @@
 .roman{--rc:var(--c,var(--ink-soft));flex:none;display:inline-grid;place-items:center;min-width:24px;height:22px;padding:0 5px;border-radius:7px;background:color-mix(in srgb,var(--rc) 12%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rc) 32%,transparent);font-family:var(--ff-mono);font-size:11px;font-weight:600;font-style:normal;line-height:1;letter-spacing:.02em;color:var(--rc)}
 
 /* ---------- A abertura ---------- */
-.cintro{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:22px 30px;align-items:center;margin-top:40px;padding:30px}
+.cintro{margin-top:40px;padding:30px}
 .cintro__text{min-width:0}
 .cintro h1{margin-top:14px;font-size:clamp(26px,4.2vw,40px);line-height:1.08;max-width:15ch}
 
@@ -39,19 +39,6 @@
 .csteps li::before{content:counter(passo);position:absolute;left:0;top:1px;display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:var(--accent-soft);font-family:var(--ff-mono);font-size:11px;font-weight:600;color:var(--accent-ink)}
 .csteps strong{font-weight:600;color:var(--ink)}
 .csteps .roman{--rc:var(--ink-soft);height:20px;min-width:22px;margin:0 1px;vertical-align:1px}
-
-/* a conta, como fração: I ÷ (II × 365 × III) */
-.formula{margin:0;padding:18px 20px 20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface-2)}
-.formula__cap{display:flex;align-items:center;gap:7px;font-family:var(--ff-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
-.formula__cap .ico{width:15px;height:15px;color:var(--accent-ink)}
-.formula__eq{display:grid;gap:10px;margin-top:12px}
-.formula__lhs{font-family:var(--ff-display);font-weight:700;font-size:17px;line-height:1.2;letter-spacing:-.01em;text-align:center}
-.formula__frac{min-width:0;display:grid;justify-items:center;text-align:center}
-.formula__num,.formula__den{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px;font-size:13.5px;font-weight:600;line-height:1.35}
-.formula__num{width:100%;padding-bottom:8px;border-bottom:2px solid var(--ink)}
-.formula__den{padding-top:8px}
-.formula__op{font-weight:400;color:var(--muted)}
-.formula__note{margin-top:12px;font-size:12.5px;line-height:1.5;color:var(--ink-soft)}
 
 /* ---------- Os seus dois produtos ---------- */
 .calc__head{flex-wrap:wrap;margin-top:44px}
@@ -210,7 +197,6 @@
   .charts__op{height:28px;font-size:20px}
 }
 @media (max-width:900px){
-  .cintro{grid-template-columns:minmax(0,1fr)}
   .cintro h1{max-width:none}
   /* os cartões um embaixo do outro, com o "×" entre eles */
   .prods{grid-template-columns:minmax(0,1fr)}
@@ -222,7 +208,6 @@
   .cintro h1{margin-top:12px;font-size:clamp(24px,7vw,30px)}
   .csteps{margin-top:14px}
   .csteps li{font-size:14px}
-  .formula{padding:14px 14px 16px}
   .calc__head{margin-top:32px}
   .savestate{margin-left:0}
   .prod{padding:16px 14px 18px}
