@@ -7,12 +7,24 @@
 <meta name="description" content="Calculadora custo por uso: compare um produto caro que você usa muito com um barato que quase não usa e descubra quanto custa cada hora de uso.">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#F7F7FA" id="meta-theme-color">
+<!-- a prévia do link no WhatsApp e nas redes -->
+<meta property="og:title" content="Calculadora custo por uso">
+<meta property="og:description" content="Calculadora custo por uso: compare um produto caro que você usa muito com um barato que quase não usa e descubra quanto custa cada hora de uso.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Financial Experts">
+<meta property="og:url" content="https://financialexperts.github.io/Calculadora-custo-por-uso/">
+<meta property="og:image" content="https://financialexperts.github.io/Calculadora-custo-por-uso/frontend/img/link-custo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="frontend/img/favicon.png">
+<link rel="apple-touch-icon" href="frontend/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="frontend/css/styles.css">
 <link rel="stylesheet" href="frontend/css/custo.css">
+<link rel="stylesheet" href="frontend/css/login.css">
 </head>
 <body>
 
@@ -48,7 +60,9 @@
     <p>Carregando…</p>
   </section>
   <section id="view-setup" class="panel" hidden></section>
-  <section id="view-auth" class="panel auth" hidden></section>
+  <section id="view-auth" class="panel auth" hidden data-capa="custo"
+    data-tag="Custo por uso" data-title="O barato sai caro? Faça a conta."
+    data-text="Compare dois produtos e descubra quanto custa cada hora de uso."></section>
 
   <div id="view-app" hidden>
 
